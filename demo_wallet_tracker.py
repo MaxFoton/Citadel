@@ -56,7 +56,8 @@ def demo_with_mock_api():
         
         print("\n📊 Tracking wallet transactions...")
         
-        address = "0xeDC4aD99708E82dF0fF33562f1aa69F34703932e"
+        # Get address from environment or use default
+        address = os.getenv('WALLET_ADDRESS', "0xeDC4aD99708E82dF0fF33562f1aa69F34703932e")
         result = tracker.track_wallet(address)
         
         if result['status'] == 'success':

@@ -649,13 +649,44 @@ class WalletTracker:
         logger.info("Cleanup completed")
 
 
+def get_wallet_addresses() -> List[str]:
+    """Get wallet addresses from environment variables or config."""
+    addresses = []
+    
+    # Method 1: From WALLET_ADDRESSES environment variable (comma-separated)
+    if os.getenv('WALLET_ADDRESSES'):
+        addresses = [addr.strip() for addr in os.getenv('WALLET_ADDRESSES').split(',') if addr.strip()]
+    
+    # Method 2: From WALLET_ADDRESS environment variable (single address)
+    elif os.getenv('WALLET_ADDRESS'):
+        addresses = [os.getenv('WALLET_ADDRESS').strip()]
+    
+    # Method 3: Fallback to example address if nothing configured
+    else:
+        logger.warning("No wallet addresses configured in environment variables. Using example address.")
+        logger.warning("Set WALLET_ADDRESSES or WALLET_ADDRESS environment variable.")
+        addresses = ["0xeDC4aD99708E82dF0fF33562f1aa69F34703932e"]  # Example from fizzup3.sh
+    
+    # Validate all addresses
+    valid_addresses = []
+    for addr in addresses:
+        if EtherscanAPI._validate_address(addr):
+            valid_addresses.append(addr)
+        else:
+            logger.error(f"Invalid wallet address format: {addr}")
+    
+    if not valid_addresses:
+        logger.error("No valid wallet addresses found. Exiting.")
+        sys.exit(1)
+    
+    logger.info(f"Tracking {len(valid_addresses)} wallet address(es): {valid_addresses}")
+    return valid_addresses
+
+
 def main():
     """Main entry point."""
-    # Example usage - you can modify this based on your needs
-    addresses = [
-        "0xeDC4aD99708E82dF0fF33562f1aa69F34703932e",  # Example from fizzup3.sh
-        # Add more addresses as needed
-    ]
+    # Get wallet addresses from environment
+    addresses = get_wallet_addresses()
     
     # Optional: specific contract address to track
     contract_address = os.getenv('CONTRACT_ADDRESS', None)

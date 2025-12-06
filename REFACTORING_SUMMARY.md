@@ -73,6 +73,7 @@ All tests passed successfully:
 - No retry mechanism
 - Weak error handling
 - No configuration validation
+- Hardcoded wallet addresses
 
 ### After (Solutions)
 - ✅ Comprehensive API error handling
@@ -80,6 +81,7 @@ All tests passed successfully:
 - ✅ Exponential backoff retry strategy
 - ✅ Robust error handling with graceful degradation
 - ✅ Full configuration validation at startup
+- ✅ Flexible wallet address configuration via environment variables
 
 ## 📊 Performance Benefits
 
@@ -107,6 +109,12 @@ python wallet_tracker.py
 ```bash
 # With PostgreSQL
 DATABASE_URL=postgres://user:pass@localhost:5432/wallets
+
+# Multiple wallet addresses
+WALLET_ADDRESSES=0x1234567890123456789012345678901234567890,0xabcdefabcdefabcdefabcdefabcdefabcdefabcd
+
+# Single wallet address
+WALLET_ADDRESS=0x1234567890123456789012345678901234567890
 
 # With specific contract
 CONTRACT_ADDRESS=0x1234567890123456789012345678901234567890

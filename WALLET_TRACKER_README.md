@@ -38,6 +38,24 @@ Set the following environment variables in your `.env` file:
 ### Required
 - `ETHERSCAN_API_KEY`: Your Etherscan API key (get from [etherscan.io/apis](https://etherscan.io/apis))
 - `DATABASE_URL`: Database connection string
+- **Wallet Addresses**: Choose one method below
+
+### Wallet Address Configuration
+
+Choose **one** of the following methods to specify wallet addresses:
+
+#### Method 1: Multiple Addresses (Recommended)
+```bash
+WALLET_ADDRESSES=0x1234567890123456789012345678901234567890,0xabcdefabcdefabcdefabcdefabcdefabcdefabcd
+```
+
+#### Method 2: Single Address
+```bash
+WALLET_ADDRESS=0x1234567890123456789012345678901234567890
+```
+
+#### Method 3: Fallback
+If neither is set, the script will use an example address and show a warning.
 
 ### Optional
 - `CONTRACT_ADDRESS`: Specific ERC20 contract address to track
